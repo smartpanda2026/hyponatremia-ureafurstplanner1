@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyponatremia Protocol · Urea 15g BID · Furst · Adrogué-Madias · DDAVP</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; }
+        body { font-family: 'Segoe UI', Roboto, system-ui, sans-serif; background: #eef2f7; padding: 12px; color: #1e2a3a; }
+        .container { max-width: 1300px; margin: 0 auto; background: #ffffff; border-radius: 20px; padding: 18px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.05); }
+        h1 { font-size: 1.5rem; font-weight: 600; color: #0b2b40; margin: 0 0 2px 0; }
+        h1 small { font-size: 0.7rem; font-weight: 400; color: #7c4d9e; }
+        .subtitle { color: #4a5f73; font-size: 0.75rem; margin-bottom: 14px; border-bottom: 1px solid #e9edf2; padding-bottom: 6px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+        .subtitle span { background: #f0f4fa; padding: 2px 8px; border-radius: 20px; }
+        .layout { display: grid; grid-template-columns: 310px 1fr; gap: 14px; }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+        .card { background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+        .card-purple { background: #faf5ff; border: 2px solid #7c4d9e; border-left: 5px solid #7c4d9e; }
+        .card-red { background: #fff6f6; border-left: 5px solid #c0392b; }
+        .card-yellow { background: #fffcf0; border-left: 5px solid #d48c2c; }
+        .card-blue { background: #f2f7ff; border-left: 5px solid #2d7fc1; }
+        .card-green { background: #f0faf5; border-left: 5px solid #1d8b4e; }
+        h2 { font-size: 1rem; margin: 4px 0 6px 0; font-weight: 600; color: #1a3344; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+        h3 { font-size: 0.9rem; margin: 0 0 6px 0; font-weight: 600; }
+        label { display: block; font-size: 0.6rem; font-weight: 600; color: #3d5569; text-transform: uppercase; letter-spacing: 0.3px; margin-top: 6px; }
+        input, select { width: 100%; padding: 7px 8px; border: 1px solid #d0d8e0; border-radius: 8px; font-size: 0.85rem; background: white; font-family: inherit; }
+        input:focus, select:focus { border-color: #2d7fc1; outline: none; box-shadow: 0 0 0 3px rgba(45,127,193,0.15); }
+        input[type="range"] { width: 100%; padding: 0; margin: 4px 0; }
+        input[type="number"].inp-na { width: 62px; padding: 4px 2px; text-align: center; font-weight: 700; font-size: 0.9rem; border: 1px solid #d0d8e0; border-radius: 6px; }
+        .row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .row > * { flex: 1; min-width: 70px; }
+        .btn { padding: 10px 14px; border: none; border-radius: 30px; font-weight: 600; font-size: 0.8rem; cursor: pointer; color: white; background: #2d7fc1; width: 100%; margin-top: 6px; }
+        .btn:hover { opacity: 0.85; }
+        .btn-purple { background: #7c4d9e; }
+        .btn-red { background: #c0392b; }
+        .btn-orange { background: #d48c2c; }
+        .btn-green { background: #1d8b4e; }
+        .rate-box { font-size: 1.4rem; font-weight: 700; text-align: center; padding: 10px; border-radius: 12px; margin: 4px 0; }
+        .rate-box.standard { border: 2px dashed #2d7fc1; background: #f2f7ff; color: #2d7fc1; }
+        .rate-box.urea { border: 2px solid #7c4d9e; background: #faf5ff; color: #7c4d9e; }
+        .alert { padding: 8px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 500; margin: 4px 0; }
+        .alert-blue { background: #e8f0fe; border-left: 3px solid #2d7fc1; color: #1a3f5c; }
+        .alert-purple { background: #faf5ff; border-left: 3px solid #7c4d9e; color: #4b2d6b; }
+        .alert-red { background: #fff0ee; border-left: 3px solid #c0392b; color: #922b21; }
+        .alert-green { background: #e6f5ed; border-left: 3px solid #1d8b4e; color: #0f4d2e; }
+        .alert-orange { background: #fff6e8; border-left: 3px solid #d48c2c; color: #7d5a1c; }
+        .label-urea { background: #7c4d9e; color: white; padding: 1px 8px; border-radius: 20px; font-size: 0.55rem; font-weight: 700; display: inline-block; }
+        .label-furst { background: #1d8b4e; color: white; padding: 1px 8px; border-radius: 20px; font-size: 0.55rem; font-weight: 700; display: inline-block; }
+        .text-muted { color: #5b6f82; font-size: 0.65rem; }
+        .big-num { font-size: 1.2rem; font-weight: 700; }
+        .table-box { max-height: 480px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 10px; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.65rem; }
+        th { background: #1e2a3a; color: white; padding: 6px 3px; position: sticky; top: 0; z-index: 5; font-weight: 600; }
+        td { padding: 4px 3px; border-bottom: 1px solid #edf2f7; text-align: center; vertical-align: middle; }
+        .row-danger { background: #fff0ee; }
+        .row-warning { background: #fff6e8; }
+        .row-success { background: #e6f5ed; }
+        .graph-wrapper { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; margin-top: 10px; }
+        .graph-svg { width: 100%; height: 220px; }
+        .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.65rem; margin-bottom: 4px; }
+        .legend-item { display: flex; align-items: center; gap: 3px; }
+        .legend-line { width: 20px; height: 3px; border-radius: 2px; }
+        .legend-dash { width: 20px; height: 0; border-top: 2px dashed; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+        .comp-box { padding: 8px; border-radius: 10px; text-align: center; }
+        .comp-box.standard { background: #f2f7ff; border: 2px dashed #2d7fc1; }
+        .comp-box.adjusted { background: #faf5ff; border: 2px solid #7c4d9e; }
+        .furst-result-box { padding: 10px; border-radius: 10px; text-align: center; margin: 6px 0; }
+        .furst-good { background: #e6f5ed; border: 2px solid #1d8b4e; }
+        .furst-borderline { background: #fffcf0; border: 2px solid #d48c2c; }
+        .furst-fail { background: #fff0ee; border: 2px solid #c0392b; }
+        @media (max-width: 600px) { .container { padding: 8px; } .layout { grid-template-columns: 1fr; } .comparison { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧂 Hyponatremia Protocol <small>Urea 15g BID · Furst · Adrogué-Madias · Watson TBW · DDAVP</small></h1>
+    <div class="subtitle">
+        <span>🧪 Urea 15g BID Active</span><span>🔬 Furst Equation</span><span>🎯 Regular (+18)</span><span>🛡️ Conservative (+10)</span><span>🚨 Bolus</span><span>💧 Steady</span><span>📈 Na⁺ Trajectory</span>
+    </div>
+
+    <div class="layout">
+        <!-- ========== LEFT COLUMN ========== -->
+        <div>
+            <!-- PATIENT -->
+            <div class="card">
+                <h3>👤 Patient & TBW</h3>
+                <label>Sex</label><select id="sex"><option value="male">Male</option><option value="female" selected>Female</option></select>
+                <div class="row"><div><label>Age</label><input type="number" id="age" value="58"></div><div><label>Weight (kg)</label><input type="number" id="weight" value="62"></div></div>
+                <div class="row"><div><label>Height (cm)</label><input type="number" id="height" value="162"></div></div>
+                <div style="margin-top:6px;"><strong>TBW (Watson):</strong> <span id="tbwDisplay" style="color:#2d7fc1;">31.0 L</span></div>
+            </div>
+
+            <!-- Na⁺ & SETTINGS -->
+            <div class="card">
+                <h3>🎚️ Sodium & Settings</h3>
+                <label>Serum Na⁺ (mmol/L)</label>
+                <input type="range" id="naSlider" min="100" max="130" value="108" step="0.5">
+                <div style="text-align:center;font-size:1.6rem;font-weight:700;"><span id="naDisplay">108.0</span> mmol/L</div>
+                <div class="row"><div><label>K⁺ (mmol/L)</label><input type="number" id="kLevel" value="3.2" step="0.1"></div></div>
+                <div id="kAdvice" style="font-size:0.65rem;padding:4px 8px;border-radius:6px;margin-top:4px;"></div>
+                <label>Duration</label><select id="timing"><option value="chronic" selected>Chronic (>48h)</option><option value="acute">Acute (<48h)</option></select>
+            </div>
+
+            <!-- UREA STATUS -->
+            <div class="card card-purple">
+                <h3 style="color:#7c4d9e;">🧪 Urea 15g BID <span class="label-urea">ACTIVE</span></h3>
+                <div style="font-size:0.7rem;color:#4b2d6b;">
+                    ~500 mL/d osmotic free water loss<br>
+                    3% saline rate ↓25-30% vs standard<br>
+                    Fluid restriction: <strong>1000-1500 mL/d</strong><br>
+                    <span style="font-size:0.6rem;">UFR = 0.021 L/h | ΔNa from hemoconcentration</span>
+                </div>
+            </div>
+
+            <!-- FURST EQUATION -->
+            <div class="card card-green">
+                <h3 style="color:#1d8b4e;">🔬 Furst Equation <span class="label-furst">SPOT URINE</span></h3>
+                <div style="font-size:0.65rem;color:#5b6f82;margin-bottom:4px;">
+                    Ratio = (Urine Na⁺ + Urine K⁺) ÷ Plasma Na⁺<br>
+                    &lt;0.5 = Dilute (fluid restriction works) | ≥1 = Concentrated (needs urea/tolvaptan)
+                </div>
+                <div class="row">
+                    <div><label>Urine Na⁺</label><input type="number" id="furstUNa" value="85"></div>
+                    <div><label>Urine K⁺</label><input type="number" id="furstUK" value="40"></div>
+                </div>
+                <div style="margin-top:4px;"><label>Plasma Na⁺ (auto-filled)</label><input type="number" id="furstPNa" value="108" readonly style="background:#f0f4fa;"></div>
+                <div class="row" style="margin-top:4px;">
+                    <div><label>24h Urine Vol (optional)</label><input type="number" id="furstVol" value="1400"></div>
+                    <div><label>Insensible Loss</label><input type="number" id="furstIns" value="800"></div>
+                </div>
+                <button onclick="calcFurst()" class="btn btn-green">🧮 Calculate Furst + Fluid Recommendation</button>
+                <div id="furstResult" style="margin-top:6px;"></div>
+            </div>
+
+            <!-- STRATEGY & PACE -->
+            <div class="card">
+                <h3>🩺 Strategy & Pace</h3>
+                <div class="row">
+                    <div><label>Strategy</label><select id="strategySelect"><option value="bolus" selected>🚨 Bolus</option><option value="steady">💧 Steady</option></select></div>
+                    <div><label>Pace</label><select id="paceSelect"><option value="regular" selected>🎯 Regular (+18)</option><option value="conservative">🛡️ Conservative (+10)</option></select></div>
+                </div>
+                <div id="bolusSettings">
+                    <div class="row" style="margin-top:6px;">
+                        <div><label>Bolus Vol (mL)</label><input type="number" id="bolusVol" value="150" min="50" max="300"></div>
+                        <div><label>Over (min)</label><input type="number" id="bolusDuration" value="20" min="10" max="60"></div>
+                        <div><label># Boluses</label><select id="bolusRepeat"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option></select></div>
+                    </div>
+                </div>
+                <div style="margin-top:6px;"><strong>48h Target:</strong> <span id="targetDisplay" style="color:#1d8b4e;">126 mmol/L</span></div>
+            </div>
+
+            <button onclick="updateAll()" class="btn btn-purple" style="font-size:1rem;padding:12px;">🔄 Calculate All</button>
+
+            <!-- RATE RESULTS -->
+            <div id="rateResults" style="margin-top:8px;"></div>
+
+            <!-- OVERCORRECTION RESCUE -->
+            <div class="card card-red" style="margin-top:10px;">
+                <h3 style="color:#c0392b;">🛑 Overcorrection Rescue (D5W)</h3>
+                <div class="row">
+                    <div><label>Measured Na⁺</label><input type="number" id="overNa" value="121" step="0.1"></div>
+                    <div><label>Target Na⁺</label><input type="number" id="overTarget" value="117" step="0.1"></div>
+                </div>
+                <button onclick="calcOvercorrection()" class="btn btn-red">🛑 Calculate D5W + DDAVP</button>
+                <div id="overResult" style="margin-top:4px;"></div>
+            </div>
+
+            <!-- UNDERCORRECTION RESCUE -->
+            <div class="card card-yellow" style="margin-top:10px;">
+                <h3 style="color:#d48c2c;">⚡ Undercorrection Rescue (3% Bolus)</h3>
+                <div class="row">
+                    <div><label>Measured Na⁺</label><input type="number" id="underNa" value="118" step="0.1"></div>
+                    <div><label>Target Na⁺</label><input type="number" id="underTarget" value="120" step="0.1"></div>
+                    <div><label>Hour</label><input type="number" id="underHr" value="33" step="0.5"></div>
+                </div>
+                <button onclick="calcUndercorrection()" class="btn btn-orange">⚡ Calculate Rescue Bolus + New Rate</button>
+                <div id="underResult" style="margin-top:4px;"></div>
+            </div>
+
+            <!-- DDAVP CLAMP INFO -->
+            <div class="card card-blue" style="margin-top:10px;">
+                <h3 style="color:#2d7fc1;">💉 DDAVP Clamp Reference</h3>
+                <div style="font-size:0.65rem;color:#1a3f5c;">
+                    <strong>Indications:</strong> ≥2 ODS risks | Na⁺ rising >8 in 8h | Overcorrection<br>
+                    <strong>Dose:</strong> 1-2 mcg IV q8-12h<br>
+                    <strong>Fluids:</strong> D5W CALCULATED to Na⁺ target, NOT UOP-matched<br>
+                    <strong>Wean:</strong> If Na⁺ rises during wean → resume DDAVP<br>
+                    <em>Sood 2013, MacMillan 2018, Rondon-Berrios 2020</em>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== RIGHT COLUMN ========== -->
+        <div>
+            <!-- SUMMARY -->
+            <div id="summaryAlert" class="alert alert-blue"></div>
+
+            <!-- GRAPH -->
+            <div class="graph-wrapper">
+                <h3 style="margin:0 0 2px 0;">📈 Na⁺ Trajectory (0–72h) — Urea 15g BID</h3>
+                <div class="legend-row">
+                    <span class="legend-item"><span class="legend-line" style="background:#2d7fc1;"></span> Target (Urea-Adjusted)</span>
+                    <span class="legend-item"><span class="legend-dash" style="border-color:#c0392b;"></span> Upper Limit</span>
+                    <span class="legend-item"><span class="legend-dash" style="border-color:#d48c2c;"></span> Lower Limit</span>
+                    <span class="legend-item"><span style="color:#1d8b4e;font-size:1rem;">●</span> Actual Na⁺</span>
+                </div>
+                <svg class="graph-svg" id="graphSvg" viewBox="0 0 800 220"></svg>
+            </div>
+
+            <!-- SERIAL Na⁺ TABLE -->
+            <div class="card" style="margin-top:10px;">
+                <h3>📊 Serial Na⁺ Tracking <span style="font-size:0.65rem;color:#7c4d9e;">(Urea 15g BID · Enter actual Na⁺)</span></h3>
+                <div class="table-box">
+                    <table>
+                        <thead><tr><th>Time</th><th>Hr</th><th>Target</th><th>Upper</th><th>Lower</th><th>Actual Na⁺</th><th>Δ</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+                <div style="margin-top:6px;display:flex;gap:6px;">
+                    <button onclick="updateAll()" class="btn btn-green" style="flex:1;">📊 Refresh Table</button>
+                    <button onclick="clearData()" class="btn btn-orange" style="flex:1;">🗑️ Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center;font-size:0.55rem;color:#5b6f82;margin-top:8px;">⚠️ Educational tool. Verify all doses clinically. Adrogué-Madias + Furst + Urea 15g BID. DDAVP clamp per Sood 2013, MacMillan 2018, Rondon-Berrios 2020.</div>
+</div>
+
+<script>
+    // ========== GLOBALS ==========
+    var N513 = 513;
+    var MH = 72;
+    var UREA_UFR = 0.0208; // L/h for urea 15g BID (~500 mL/d)
+    var readings = {};
+
+    function gv(id) { var el = document.getElementById(id); return el ? (parseFloat(el.value) || 0) : 0; }
+
+    function tbwWatson() {
+        var s = document.getElementById('sex').value;
+        var a = gv('age')||58, w = gv('weight')||62, h = gv('height')||162;
+        if (w <= 0 || h <= 0) return s === 'male' ? 40 : 31;
+        if (s === 'male') return Math.max(20, Math.min(60, 2.447 - 0.09516*a + 0.1074*h + 0.3362*w));
+        return Math.max(20, Math.min(60, -2.097 + 0.1069*h + 0.2466*w));
+    }
+
+    function rise(na, vl, tbw) {
+        if (tbw <= 0 || vl <= 0) return 0;
+        return ((N513 - na) * vl) / (tbw + vl);
+    }
+
+    function calcRateFromDelta(dph, na, tbw) {
+        if (dph <= 0 || tbw <= 0) return 0;
+        var denom = N513 - na - dph;
+        if (denom <= 0) return 200;
+        return (dph * tbw * 1000) / denom;
+    }
+
+    // Urea-adjusted rate calculation
+    function ureaAdjustedRate(desiredDph, na, tbw) {
+        var deltaUrea = (na * UREA_UFR) / (tbw - UREA_UFR);
+        var delta3pct = Math.max(0, desiredDph - deltaUrea);
+        var unadjRate = calcRateFromDelta(desiredDph, na, tbw);
+        var adjRate = delta3pct <= 0 ? 0 : calcRateFromDelta(delta3pct, na, tbw);
+        var netFluid = (adjRate * 24 / 1000) - (UREA_UFR * 24);
+        return {
+            adjustedRate: Math.max(0, Math.min(200, adjRate)),
+            unadjustedRate: unadjRate,
+            deltaUrea: deltaUrea,
+            delta3pct: delta3pct,
+            netFluidPerDay: netFluid,
+            reduction: unadjRate > 0 ? ((unadjRate - adjRate) / unadjRate * 100) : 0
+        };
+    }
+
+    function getTarget48() {
+        var na = parseFloat(document.getElementById('naSlider').value);
+        return document.getElementById('paceSelect').value === 'conservative' ? na + 10 : na + 18;
+    }
+
+    function getLimits() {
+        var pace = document.getElementById('paceSelect').value;
+        if (pace === 'conservative') return { d1: 5, d2: 5, h: 0.5 };
+        return document.getElementById('timing').value === 'acute' ? { d1: 12, d2: 10, h: 1.0 } : { d1: 10, d2: 8, h: 0.5 };
+    }
+
+    function tgtNa(h, na, tbw, bvTotal) {
+        var T48 = getTarget48();
+        if (h > 48) { 
+            var f = Math.min(1, (h-48)/24); 
+            return T48 + f * ((gv('maintTarget72')||(T48+2)) - T48); 
+        }
+        var strat = document.getElementById('strategySelect').value;
+        if (strat === 'bolus' && bvTotal > 0) {
+            var bd = (gv('bolusDuration')||20)/60;
+            var bl = bvTotal/1000;
+            var postBolus = na + rise(na, bl, tbw);
+            if (h <= bd) return na + (postBolus - na) * (h/bd);
+            return postBolus + ((h-bd)/(48-bd)) * (T48 - postBolus);
+        }
+        return na + (h/48) * (T48 - na);
+    }
+
+    function upperLimit(na, h, lim) {
+        if (h <= 24) return na + lim.d1 * h/24;
+        if (h <= 48) return na + lim.d1 + lim.d2 * (h-24)/24;
+        return Math.min(na + lim.d1 + lim.d2 + lim.d2*(h-48)/24, 135);
+    }
+
+    function lowerLimit(na, h, tbw, bvTotal) {
+        return Math.max(na, tgtNa(h, na, tbw, bvTotal) - 2);
+    }
+
+    function updateKAdvice() {
+        var k = gv('kLevel'), adv = document.getElementById('kAdvice');
+        if (k <= 0) { adv.innerHTML = ''; return; }
+        if (k < 2.5) { adv.innerHTML = '🔴 K⁺ <2.5 — HOLD Na⁺ correction'; adv.style.background='#fff0ee'; adv.style.border='1px solid #c0392b'; }
+        else if (k < 3.0) { adv.innerHTML = '🟠 K⁺ 2.5-2.9 — Delay Na⁺ correction'; adv.style.background='#fff6e8'; adv.style.border='1px solid #f0d9a0'; }
+        else if (k < 3.5) { adv.innerHTML = '🟡 K⁺ 3.0-3.4 — KCl 40 mEq'; adv.style.background='#fffcf0'; adv.style.border='1px solid #f0d9a0'; }
+        else { adv.innerHTML = '✅ K⁺ ≥3.5 — Normal'; adv.style.background='#e6f5ed'; adv.style.border='1px solid #b5dec9'; }
+    }
+
+    // ========== FURST EQUATION ==========
+    function calcFurst() {
+        var uNa = gv('furstUNa')||85;
+        var uK = gv('furstUK')||40;
+        var pNa = parseFloat(document.getElementById('naSlider').value);
+        var uv24 = gv('furstVol')||1400;
+        var ins = gv('furstIns')||800;
+        var tbw = tbwWatson();
+        var div = document.getElementById('furstResult');
+        
+        if (pNa <= 0) { div.innerHTML = '<div class="alert alert-red">Enter plasma Na⁺ first.</div>'; return; }
+        
+        document.getElementById('furstPNa').value = pNa.toFixed(1);
+        
+        var ratio = (uNa + uK) / pNa;
+        var efwc = uv24 * (1 - ratio);
+        var maxFluidFurst = ins + efwc;
+        if (maxFluidFurst < 500) maxFluidFurst = 500;
+        if (maxFluidFurst > 4000) maxFluidFurst = 4000;
+        
+        // With urea 15g BID, we liberalize to 1000-1500
+        var fluidLow = 1000, fluidHigh = 1500;
+        var recommended = Math.round(Math.min(maxFluidFurst, fluidHigh));
+        if (recommended < fluidLow) recommended = fluidLow;
+        
+        var cls, emo, interpretation, detail;
+        if (ratio < 0.5) {
+            cls = 'furst-good'; emo = '✅'; 
+            interpretation = 'Dilute urine — fluid restriction effective';
+            detail = 'Urea 15g BID is working well. EFWC is negative/neutral.';
+        } else if (ratio < 1) {
+            cls = 'furst-borderline'; emo = '⚠️'; 
+            interpretation = 'Borderline — urea helping but monitor closely';
+            detail = 'Urea 15g BID is adequate. If ratio rises, consider increasing urea to 30g BID.';
+        } else {
+            cls = 'furst-fail'; emo = '🛑'; 
+            interpretation = 'Concentrated urine — fluid restriction alone will FAIL';
+            detail = 'Urea 15g BID may be insufficient. Consider increasing to 30g BID or adding tolvaptan.';
+        }
+        
+        var html = '<div class="furst-result-box ' + cls + '">';
+        html += '<div style="font-size:1.6rem;font-weight:700;">' + emo + ' Furst Ratio: ' + ratio.toFixed(2) + '</div>';
+        html += '<div style="font-size:0.75rem;">(' + uNa + ' + ' + uK + ') ÷ ' + pNa.toFixed(0) + ' = ' + ratio.toFixed(2) + '</div>';
+        html += '<div style="font-size:0.7rem;margin-top:4px;"><strong>' + interpretation + '</strong></div>';
+        html += '<div style="font-size:0.65rem;color:#5b6f82;">' + detail + '</div>';
+        html += '<div style="font-size:0.65rem;margin-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:4px;">';
+        html += '<div>EFWC: <strong>' + efwc.toFixed(0) + ' mL/d</strong></div>';
+        html += '<div>Max Fluid (Furst): <strong>' + Math.round(maxFluidFurst) + ' mL/d</strong></div>';
+        html += '<div>Fluid Restriction: <strong>' + fluidLow + '-' + fluidHigh + ' mL/d</strong></div>';
+        html += '<div>Recommended: <strong>' + recommended + ' mL/d</strong></div>';
+        html += '</div></div>';
+        div.innerHTML = html;
+    }
+
+    function calcOvercorrection() {
+        var an = gv('overNa')||121, tt = gv('overTarget')||117;
+        var tbw = tbwWatson();
+        var excess = an - tt;
+        var div = document.getElementById('overResult');
+        if (excess <= 0) { div.innerHTML = '<div class="alert alert-green">✅ Na⁺ at or below target. No rescue needed.</div>'; return; }
+        var d5w = Math.round(((excess*tbw)/tt)*1000);
+        div.innerHTML = '<div class="alert alert-red"><strong>🛑 STOP 3% — Start D5W + DDAVP</strong><br>' +
+            'D5W Volume: <strong>' + d5w + ' mL</strong> over 2-4h<br>' +
+            'DDAVP: 1-2 mcg IV stat, then q8-12h<br>' +
+            'Formula: (' + excess.toFixed(1) + ' × ' + tbw.toFixed(1) + ') ÷ ' + tt.toFixed(0) + ' × 1000 = ' + d5w + ' mL<br>' +
+            '⚠️ Titrate to serum Na⁺, NOT urine output. Recheck q1-2h.</div>';
+    }
+
+    function calcUndercorrection() {
+        var an = gv('underNa')||118, tt = gv('underTarget')||120, hr = gv('underHr')||33;
+        var tbw = tbwWatson();
+        var na0 = parseFloat(document.getElementById('naSlider').value);
+        var T48 = getTarget48();
+        var deficit = tt - an;
+        var div = document.getElementById('underResult');
+        if (deficit <= 0) { div.innerHTML = '<div class="alert alert-green">✅ Na⁺ at or above target. No rescue needed.</div>'; return; }
+        var lim = getLimits();
+        var maxCorrect = Math.min(deficit, lim.h * 3);
+        var bl = (maxCorrect * tbw) / (N513 - an - maxCorrect);
+        var bvCatch = Math.round(bl * 1000);
+        bvCatch = Math.min(200, Math.max(25, bvCatch));
+        var postNa = an + rise(an, bvCatch/1000, tbw);
+        var remHr = Math.max(2, 48 - hr);
+        var ua = ureaAdjustedRate((T48 - postNa)/remHr, postNa, tbw);
+        div.innerHTML = '<div class="alert alert-orange"><strong>⚡ RESCUE BOLUS:</strong> <strong>' + bvCatch + ' mL 3%</strong> over 10-20 min<br>' +
+            'Expected post-bolus Na⁺: <strong>~' + postNa.toFixed(1) + '</strong> (deficit was ' + deficit.toFixed(1) + ')<br>' +
+            '<strong>NEW 3% RATE (Urea-Adjusted): ' + ua.adjustedRate.toFixed(0) + ' mL/h</strong><br>' +
+            '(Unadjusted would be: ' + ua.unadjustedRate.toFixed(0) + ' mL/h | ↓' + ua.reduction.toFixed(0) + '% from urea)<br>' +
+            'Recheck Na⁺ in 1-2h. Titrate to target ' + T48.toFixed(0) + ' by 48h.</div>';
+    }
+
+    function saveRd(h, v) { 
+        if (v===''||isNaN(parseFloat(v))) delete readings[h]; 
+        else readings[h]=parseFloat(v); 
+        updateAll(); 
+    }
+    function clearData() { readings = {}; updateAll(); }
+
+    function updateAll() {
+        var na = parseFloat(document.getElementById('naSlider').value);
+        var tbw = tbwWatson();
+        var T48 = getTarget48();
+        var strat = document.getElementById('strategySelect').value;
+        var lim = getLimits();
+        var bvTotal = strat==='bolus' ? (gv('bolusVol')||150) * (parseInt(document.getElementById('bolusRepeat').value)||1) : 0;
+
+        document.getElementById('bolusSettings').style.display = strat==='bolus' ? 'block' : 'none';
+        document.getElementById('naDisplay').textContent = na.toFixed(1);
+        document.getElementById('tbwDisplay').textContent = tbw.toFixed(1) + ' L';
+        document.getElementById('targetDisplay').textContent = T48.toFixed(0) + ' mmol/L';
+        document.getElementById('furstPNa').value = na.toFixed(1);
+        updateKAdvice();
+
+        // ===== RATE RESULTS =====
+        var rr = document.getElementById('rateResults');
+        var html = '<div class="card" style="margin-top:8px;"><h3>💧 3% Saline Rate <span class="label-urea">UREA-ADJUSTED</span></h3>';
+        var ua;
+
+        if (strat === 'steady') {
+            var rph = (T48 - na) / 48;
+            ua = ureaAdjustedRate(rph, na, tbw);
+            html += '<p style="font-size:0.75rem;">Steady infusion: ' + na.toFixed(1) + ' → ' + T48.toFixed(0) + ' over 48h (Δ = +' + (T48-na).toFixed(1) + ')</p>';
+        } else {
+            var bv = gv('bolusVol')||150;
+            var rp = parseInt(document.getElementById('bolusRepeat').value)||1;
+            var perBolus = rise(na, bv/1000, tbw);
+            var postAll = na + rise(na, bvTotal/1000, tbw);
+            var bHr = (gv('bolusDuration')||20)/60;
+            var remR = T48 - postAll;
+            var remT = Math.max(1, 48 - bHr);
+            ua = ureaAdjustedRate(remR/remT, postAll, tbw);
+            html += '<p style="font-size:0.75rem;">Bolus: ' + rp + ' × ' + bv + ' mL = <strong>' + bvTotal + ' mL</strong> | ΔNa/bolus: +' + perBolus.toFixed(2) + '</p>';
+            html += '<p style="font-size:0.7rem;">Post-all-boluses Na⁺: <strong>' + postAll.toFixed(1) + '</strong> | Remaining: +' + remR.toFixed(1) + ' over ~' + remT.toFixed(1) + 'h</p>';
+        }
+
+        html += '<div class="comparison">';
+        html += '<div class="comp-box standard"><div style="font-size:0.6rem;color:#5b6f82;">Without Urea</div><div style="font-size:1.2rem;font-weight:700;color:#2d7fc1;">' + ua.unadjustedRate.toFixed(1) + ' mL/h</div><div style="font-size:0.55rem;">~' + (ua.unadjustedRate*24/1000).toFixed(0) + ' mL/d</div></div>';
+        html += '<div class="comp-box adjusted"><div style="font-size:0.6rem;color:#7c4d9e;">🧪 With Urea 15g BID</div><div style="font-size:1.2rem;font-weight:700;color:#7c4d9e;">' + ua.adjustedRate.toFixed(1) + ' mL/h</div><div style="font-size:0.55rem;">↓' + ua.reduction.toFixed(0) + '% | Net ~' + ua.netFluidPerDay.toFixed(0) + ' mL/d</div></div>';
+        html += '</div>';
+        html += '<div style="font-size:0.6rem;color:#7c4d9e;margin-top:4px;">ΔNa urea: +' + ua.deltaUrea.toFixed(3) + '/h | ΔNa 3%: +' + ua.delta3pct.toFixed(3) + '/h | Fluid: <strong>1000-1500 mL/d</strong></div>';
+        html += '<div style="font-size:0.55rem;color:#5b6f82;">Adrogué-Madias + Urea + Furst | TBW: ' + tbw.toFixed(1) + ' L | Pace: ' + (document.getElementById('paceSelect').value==='conservative'?'Conservative +10':'Regular +18') + '</div>';
+        html += '</div>';
+        rr.innerHTML = html;
+
+        // Summary
+        var paceLabel = document.getElementById('paceSelect').value==='conservative' ? 'Conservative (+10)' : 'Regular (+18)';
+        document.getElementById('summaryAlert').innerHTML = '<strong>📋 Urea 15g BID + Furst Active:</strong> ' + na.toFixed(1) + ' → ' + T48.toFixed(0) + ' @ 48h | ' + paceLabel + ' | ' + (strat==='bolus'?'🚨 Bolus':'💧 Steady') + ' | TBW: ' + tbw.toFixed(1) + ' L | Fluid: 1000-1500 mL/d | Use Furst to verify efficacy';
+
+        // Auto-calculate Furst
+        calcFurst();
+
+        // ===== SERIAL Na⁺ TABLE =====
+        var tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        var timePoints = [{l:'Start',h:0},{l:'20 min',h:0.33}];
+        for (var i=1; i<=MH; i++) {
+            var s = ''; 
+            if (i===24) s=' (D1)'; 
+            if (i===48) s=' (D2)'; 
+            if (i===72) s=' (D3)';
+            timePoints.push({l:i+'h'+s, h:i});
+        }
+        for (var t=0; t<timePoints.length; t++) {
+            var tp = timePoints[t];
+            var tt = Math.round(tgtNa(tp.h, na, tbw, bvTotal));
+            var up = Math.round(upperLimit(na, tp.h, lim) * 10) / 10;
+            var lo = Math.round(lowerLimit(na, tp.h, tbw, bvTotal));
+            var act = readings[tp.h] !== undefined ? readings[tp.h] : '';
+            var an = (act !== '' && act !== null) ? parseFloat(act) : null;
+            var delta = '—', status = '⏳', action = '—', cls = '';
+            if (an !== null && !isNaN(an)) {
+                var dlt = an - tt;
+                delta = (dlt>=0?'+':'') + dlt.toFixed(1);
+                if (dlt > 0.5) { 
+                    status = '🛑 OVER'; cls = 'row-danger';
+                    var excess = an - tt;
+                    var d5w = Math.round(((excess*tbw)/tt)*1000);
+                    action = 'STOP 3% | D5W ' + d5w + ' mL | DDAVP';
+                } else if (dlt < -1) { 
+                    status = '⚡ UNDER'; cls = 'row-warning';
+                    var deficit = tt - an;
+                    var limH = getLimits().h;
+                    var maxC = Math.min(deficit, limH*3);
+                    var bl2 = (maxC*tbw)/(N513-an-maxC);
+                    var bvC = Math.round(bl2*1000);
+                    bvC = Math.min(200, Math.max(25, bvC));
+                    action = 'Bolus ' + bvC + ' mL 3% | ↑ rate';
+                } else { 
+                    status = '✅ ON TRACK'; cls = 'row-success';
+                    action = 'Continue current rate';
+                }
+            }
+            tbody.innerHTML += '<tr class="'+cls+'"><td><strong>'+tp.l+'</strong></td><td>'+tp.h.toFixed(2)+'</td><td style="color:#2d7fc1;font-weight:700;">'+tt+'</td><td style="color:#c0392b;">'+up.toFixed(1)+'</td><td style="color:#d48c2c;">'+lo+'</td><td><input type="number" id="inp_'+tp.h.toFixed(2)+'" value="'+act+'" step="0.1" class="inp-na" onchange="saveRd('+tp.h+',this.value)"></td><td class="big-num">'+delta+'</td><td>'+status+'</td><td style="font-size:0.55rem;text-align:left;">'+action+'</td></tr>';
+        }
+
+        // ===== DRAW GRAPH =====
+        drawGraph();
+    }
+
+    function drawGraph() {
+        var na = parseFloat(document.getElementById('naSlider').value);
+        var tbw = tbwWatson();
+        var lim = getLimits();
+        var strat = document.getElementById('strategySelect').value;
+        var bvTotal = strat==='bolus' ? (gv('bolusVol')||150) * (parseInt(document.getElementById('bolusRepeat').value)||1) : 0;
+        var T48 = getTarget48();
+        var svg = document.getElementById('graphSvg');
+        var W=800, H=220, margin={top:10,right:15,bottom:25,left:38};
+        var pw=W-margin.left-margin.right, ph=H-margin.top-margin.bottom;
+        var naMin=na-2, naMax=Math.max(135, T48+20);
+
+        function toX(h) { return margin.left + (h/MH)*pw; }
+        function toY(v) { return margin.top + ph - ((v-naMin)/(naMax-naMin))*ph; }
+
+        var html = '';
+        for (var h=0; h<=MH; h+=12) {
+            html += '<line x1="'+toX(h)+'" y1="'+margin.top+'" x2="'+toX(h)+'" y2="'+(margin.top+ph)+'" stroke="#ecf0f1" stroke-width="0.5"/>';
+        }
+        var upperPts = '';
+        for (var h2=0; h2<=MH; h2+=0.5) { upperPts += toX(h2)+','+toY(Math.min(upperLimit(na,h2,lim),naMax))+' '; }
+        html += '<polygon points="'+upperPts+' '+toX(MH)+','+toY(naMax)+' '+toX(0)+','+toY(naMax)+'" fill="rgba(192,57,43,0.04)" stroke="none"/>';
+
+        function drawLine(getY, color, width, dash) {
+            var d = 'M';
+            for (var h3=0; h3<=MH; h3+=0.3) {
+                var yv = Math.max(naMin, Math.min(getY(h3), naMax));
+                d += (h3===0?'':'L') + toX(h3).toFixed(1) + ',' + toY(yv).toFixed(1) + ' ';
+            }
+            return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' vector-effect="non-scaling-stroke"/>';
+        }
+
+        html += drawLine(function(h){return upperLimit(na,h,lim);}, '#c0392b', 2, '7,4');
+        html += drawLine(function(h){return tgtNa(h,na,tbw,bvTotal);}, '#2d7fc1', 3, '');
+        html += drawLine(function(h){return lowerLimit(na,h,tbw,bvTotal);}, '#d48c2c', 2, '7,4');
+
+        var entries = Object.keys(readings).filter(function(k){return parseFloat(k)<=MH;}).map(function(k){return {h:parseFloat(k),na:readings[k]};}).sort(function(a,b){return a.h-b.h;});
+        var ax=0, ay=0, first=true;
+        for (var i=0; i<entries.length; i++) {
+            var ex = toX(entries[i].h), ey = toY(entries[i].na);
+            var isLast = (i===entries.length-1);
+            if (!first) html += '<line x1="'+ax+'" y1="'+ay+'" x2="'+ex+'" y2="'+ey+'" stroke="#1d8b4e" stroke-width="1.5" opacity="0.5"/>';
+            html += '<circle cx="'+ex+'" cy="'+ey+'" r="'+(isLast?5.5:4)+'" fill="'+(isLast?'#1d8b4e':'#c0392b')+'" stroke="white" stroke-width="2"/>';
+            html += '<text x="'+(ex+7)+'" y="'+(ey-5)+'" font-size="8" fill="'+(isLast?'#1d8b4e':'#c0392b')+'" font-weight="bold">'+entries[i].na.toFixed(1)+'</text>';
+            ax=ex; ay=ey; first=false;
+        }
+
+        html += '<line x1="'+margin.left+'" y1="'+(margin.top+ph)+'" x2="'+(margin.left+pw)+'" y2="'+(margin.top+ph)+'" stroke="#1e2a3a" stroke-width="1.5"/>';
+        html += '<line x1="'+margin.left+'" y1="'+margin.top+'" x2="'+margin.left+'" y2="'+(margin.top+ph)+'" stroke="#1e2a3a" stroke-width="1.5"/>';
+        for (var h4=0; h4<=MH; h4+=12) {
+            html += '<text x="'+toX(h4)+'" y="'+(margin.top+ph+14)+'" text-anchor="middle" font-size="9" fill="#5b6f82">'+h4+'h</text>';
+        }
+        for (var v=Math.ceil(naMin); v<=naMax; v+=5) {
+            html += '<text x="'+(margin.left-6)+'" y="'+(toY(v)+3)+'" text-anchor="end" font-size="8" fill="#5b6f82">'+v+'</text>';
+        }
+        svg.innerHTML = html;
+    }
+
+    // ========== EVENT BINDING ==========
+    var ids = ['naSlider','sex','age','weight','height','timing','strategySelect','paceSelect','kLevel','bolusVol','bolusDuration','bolusRepeat'];
+    for (var i=0; i<ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) { el.addEventListener('input', updateAll); el.addEventListener('change', updateAll); }
+    }
+    document.getElementById('strategySelect').addEventListener('change', function(){
+        document.getElementById('bolusSettings').style.display = this.value==='bolus' ? 'block' : 'none';
+        updateAll();
+    });
+
+    // Furst inputs trigger recalculation
+    var furstIds = ['furstUNa','furstUK','furstVol','furstIns'];
+    for (var j=0; j<furstIds.length; j++) {
+        var fel = document.getElementById(furstIds[j]);
+        if (fel) { fel.addEventListener('input', calcFurst); fel.addEventListener('change', calcFurst); }
+    }
+
+    window.onload = function(){ 
+        document.getElementById('bolusSettings').style.display = 'block';
+        updateAll(); 
+    };
+</script>
+</body>
+</html>
